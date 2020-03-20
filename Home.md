@@ -44,6 +44,13 @@ Your config should look like
 }
 ``` 
 
+# FAQ
+
+## Exception in thread "main" java.lang.UnsupportedClassVersionError
+Please make sure you have Java Version >= 11 If you are running on server <= 1.2.5 There was an error where OpenJDK 13 was used.
+
+
+
 
 
 
