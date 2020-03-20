@@ -70,6 +70,92 @@ task runBabblebot(type: JavaExec) {
 
 Be sure to sync your dependencies.
 
+### Create your TestApplication class
+
+
+![image](https://user-images.githubusercontent.com/7326947/77184357-9dff1e80-6ac7-11ea-99df-c52d38b3a15f.png)
+
+This is just boilerplate code for testing your plugin, you do not need to include it in the final JAR.
+
+### Create Your Plugin Class
+
+![image](https://user-images.githubusercontent.com/7326947/77184629-fcc49800-6ac7-11ea-8f1c-d5d2538f0a3e.png)
+
+#### Command Decorator
+
+**Basic**
+
+```java
+/*
+Creates a basic command no paramaters or multiple aliases
+*/
+@Command(description = "Test")
+public String test() {
+  return "String"
+}
+```
+
+
+**Advanced**
+
+```java
+/*
+Creates an advanced command
+*/
+@Command(aliases = {"ban", "remove"}, 
+description = "This will ban a user for period of time", 
+usage = "(ban | remove) -for=time(s,m,h) (e.g. -for=10s)", 
+requiredParams = { "for" })
+public String test() {
+  return "String"
+}
+```
+
+#### Command Middleware
+
+This is what gets ran before the command is executed it determines if the command will execute or not.
+
+An example of this is in the core plugin where if the user decides to ignore a channel it will be determined in the middleware if the bot should respond.
+
+```java
+@Override
+public void onBoot() {
+     log.info("Booting Core Plugin");
+     commandDispatcher.registerGlobalMiddleware(context ->
+                Ignore.where("channelId", context.getMessage().getChannelId().asString()).doesntExist()
+                        || context.getCommandName().equals("listen"));
+}
+```
+
+Code taken from CorePlugin.java
+
+
+## Example
+
+Please see [CorePlugin](https://github.com/bendavies99/BabbleBot-Server/blob/master/core/src/main/java/uk/co/bjdavies/core/CorePlugin.java) for a working example
+
+
+## Testing
+Please run
+
+```sh
+./gradlew runBabblebot
+```
+
+or run from gradle window in IntelliJ
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
