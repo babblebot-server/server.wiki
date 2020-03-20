@@ -1,3 +1,0 @@
-
-***
-Published by Ben Davies
